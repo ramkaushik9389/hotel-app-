@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>मधुसूदन सेवा सदन - Premium Hotel Management</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Royal Navy Blue and Gold color scheme */
+    :root {
+      --primary: #0B3D91; /* Royal Navy Blue */
+      --secondary: #FFD700; /* Gold */
+      --background: #F2F2F7;
+      --surface: #FFFFFF;
+      --text-primary: #0B3D91;
+      --text-secondary: #4B4B4B;
+      --error: #FF453A;
+      --success: #32D74B;
+      --shadow-color: rgba(11, 61, 145, 0.15);
+      --font-family: 'Playfair Display', serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: var(--font-family);
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background: var(--background);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    header {
+      background: var(--surface);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 1px solid #d1d1极速赛车开奖结果d6;
+      user-select: none;
+      box-shadow: 0 1px 3px var(--shadow-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header img {
+      height: 44px;
+      width: 44px;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 2px 8极速赛车开奖结果px var(--shadow-color);
+    }
+    header h1 {
+      font-weight: 700;
+      font-size: 2.5rem;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+      user-select: none;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      background: var(--background);
+      color: var(--text-primary);
+      height: calc(100vh - 72px);
+      overflow: hidden;
+      border-radius: 20px 20px 0 0;
+      box-shadow: 0 -4px 20px var(--shadow-color);
+      margin: 0 1rem 1rem 1rem;
+    }
+    nav {
+      width: 280px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      padding: 1rem 0;
+      border-radius: 20px 0 极速赛车开奖结果0 20px;
+      box-shadow: inset -1px 0 0 #d1d1d6;
+    }
+    nav button {
+      background: transparent;
+      border: none;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 1rem 2rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.3s;
+      border-radius: 12px 0 0 12px;
+      margin: 0 0 0.25rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      user-select: none;
+    }
+    nav button i {
+      font-size: 1.25rem;
+      width: 24px;
+      text-align: center;
+    }
+    nav button.active, nav button:hover {
+      background: var(--secondary);
+      color: var(--primary);
+      box-shadow: 0 4px 12px var(--shadow-color);
+    }
+    section {
+      flex: 1;
+      padding: 2rem 2.5rem;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 0 20px 20px 0;
+      box-shadow: inset 1px 0 0 #d1d1d6;
+    }
+    .hidden {
+      display: none;
+    }
+    h2 {
+      font-weight: 700;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+    h3 {
+      font-weight: 600;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+    label {
+      font-weight: 600;
+      font-size: 极速赛车开奖结果1.1极速赛车开奖结果rem;
+      color: var(--text-secondary);
+      user-select: none;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 14px;
+      border: 1.5px solid var(--secondary);
+      background: var(--background);
+      color: var(--text-primary);
+      font-size: 1.1rem;
+      margin-top: 0.25rem;
+      margin-bottom: 1.25rem;
+      transition: all 0.3s;
+      font-family: var(--font-family);
+      font-weight: 400;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 8px var(--primary);
+      background: #fff;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--secondary);
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-weight: 700;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background 0.3极速赛车开奖结果s;
+      box-shadow: 0 4px 8px var(--shadow-color);
+      font-family: var(--font-family);
+      font-size: 1.1rem;
+    }
+    .btn-primary:hover {
+      background: #092f6f;
+    }
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      padding: 0.5rem 1rem;
+      border-radius: 14px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.3s;
+      font-family: var(--font-family);
+      font-size: 1.1rem;
+    }
+    .btn-secondary:hover {
+      background: var(--primary);
+      color: var(--secondary);
+      box-shadow: 0 4px 8px var(--shadow-color);
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 0.5rem;
+      margin-top: 1rem;
+      font-family: var(--font-family);
+      font-weight: 500;
+    }
+    th, td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      background: var(--background);
+      border-radius: 12px;
+      box-shadow: 0 1px 3px var(--shadow-color);
+      color: var(--text-primary);
+    }
+    th {
+      background: var(--surface);
+      color: var(--primary);
+      font-weight: 700;
+      box-shadow: none;
+    }
+    tr:hover td {
+      background: #fff8cc;
+      color: var(--primary);
+      cursor: pointer;
+    }
+    .notification-badge {
+      background: var(--error);
+      color: white;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: auto;
+      user-select: none;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: var(--background);
+      border-radius: 20px;
+      padding: 1.5rem;
+      text-align: center极速赛车开奖结果;
+      box-shadow: 0 8px 20px var(--shadow-color);
+      transition: transform 0.3s;
+      user-select: none;
+      font-family: var(--font-family);
+    }
+    .stat-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px var(--shadow-color);
+极速赛车开奖结果    }
+    .stat-card h3 {
+      margin: 0 0 0.5rem 0;
+      font-weight: 700极速赛车开奖结果;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+    .stat-card .value {
+      font-size: 2.5rem;
+      font-weight: 900;
+    }
+    .emergency-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--error);
+      color: white;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center极速赛车开奖结果;
+      cursor: pointer;
+      box-shadow: 0 0 15px var(--error);
+      animation: pulse 2s infinite;
+      z-index: 1000;
+      user-select: none;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 15px var(--error); }
+      50% { box-shadow: 0 0 30px var(--error); }
+    }
+    .section-scroll {
+      max-height: 75vh;
+      overflow-y: auto;
+      padding-right: 0.5rem;
+    }
+    .qr-code {
+      max-width: 150px;
+      margin: 0.5rem 1rem 1rem 0;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px var(--shadow-color);
+      user-select: none;
+    }
+    .flex-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .flex-col {
+      display: flex;
+      flex-direction: column;
+    }
+    .gap-1 { gap: 0.25rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-4 { gap: 1rem; }
+    .text-error { color: var(--error); }
+    .text-success { color: var(--success); }
+    .text-warning { color: var(--secondary); }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="https://cdn-icons-png.flaticon.com/512/139/139899.png" alt="Hotel Logo" />
+  <h1>मधुसूदन सेवा सदन</h1>
+</header>
+
+<main>
+  <nav>
+    <button class="active" data-section="user"><i class="fas fa-user"></i> User Dashboard</button>
+    <button data-section="staff"><i class="fas fa-user-tie"></i> Staff Dashboard</button>
+    <button data-section="owner"><极速赛车开奖结果i class="fas fa-crown"></i> Owner Dashboard</button>
+  </nav>
+
+  <!-- User Dashboard -->
+  <section id="user" class="section active section-scroll">
+    <h2>Walk-in Guest Booking</h2>
+    <form id="user-booking-form">
+      <label for="user-name">Full Name *</label>
+      <input id="user-name" type="text" required placeholder="Your full name" />
+      
+      <label for="user-phone">Mobile Number *</label>
+      <input id="user-phone" type="tel" required placeholder="+91xxxxxxxxxx" pattern="^\+?\d{10,15}$" />
+      
+      <label for="user-id-category">ID Category *</label>
+      <select id="user-id-category" required>
+        <option value="">Select ID Type</option>
+        <option value="Aadhaar">Aadhaar Card</option>
+        <option value="Passport">Passport</option>
+        <option value="Driving License">Driving License</option>
+        <option value="Voter ID">Voter ID</option>
+        <option value="PAN Card">PAN Card</option>
+      </select>
+      
+      <label for="user-id-number">ID Number *</label>
+      <input id="user-id-number" type="text" required placeholder="ID Number" />
+      
+      <label for极速赛车开奖结果="user-room-type">Room Type *</label>
+      <select id="user-room-type" required>
+        <option value="">Select Room Type</option>
+        <option value="AC">AC</option>
+        <option value="Non-AC">Non-AC</option>
+      </select>
+      
+      <label for="user-room-number">Room Number *</label>
+      <select id="user-room-number" required>
+        <option value="">Select Room</option>
+        <option value="101">101</option>
+        <option value="102">102</option>
+        <option value="103">103</option>
+        <option value="104">104</option>
+        <option value="105">105</option>
+        <option value="201">201</option>
+        <option value="203">203</option>
+        <option value="204">204极速赛车开奖结果</option>
+        <option value="205">205</option>
+        <option value="206">206</option>
+        <option value="207">207</option>
+        <option value="301">301</option>
+        <option value="302">302</option>
+        <option value="303">303</option>
+        <option value="304">304</option>
+        <option value="305">305</option>
+        <option value="306">306</option>
+        <option value="307">307</option>
+      </select>
+      
+      <label for="user-checkin-date">Check-in Date *</label>
+      <input id="user-checkin-date" type="date" required />
+      
+      <label for="user-checkout-date">Check-out Date *</label>
+      <input id="user-checkout-date" type="date" required />
+      
+      <button type="submit" class="btn-primary">Book Now</button>
+    </form>
+
+    <h3>Booking Calendar (Next 14 days)</h3>
+    <div id="booking-calendar" class="flex-row gap-2" style="flex-wrap: wrap;"></div>
+
+    <h3>Feedback / Reviews</h3>
+    <form id="user-feedback-form">
+      <label for="feedback-name">Name *</label>
+      <input id="feedback-name" type="text" required placeholder="Your name" />
+      
+      <label for="feedback-rating极速赛车开奖结果">Rating *</label>
+      <select id="feedback-rating" required>
+        <option value="">Select Rating</option>
+        <option value="5">极速赛车开奖结果5 - Excellent</option>
+        <option value="4">4 - Very Good</option>
+        <option value="3">3 - Good</option>
+        <option value="2">2 - Fair</option>
+        <option value极速赛车开奖结果="1">1 - Poor</option>
+      </select>
+      
+      <label for="feedback-comment">Comments *</label>
+      <textarea id="feedback-comment" rows="3" required placeholder="Your feedback"></textarea>
+      
+      <button type="submit" class="btn-primary">Submit Feedback</button>
+    </form>
+
+    <h3>Hotel Location</h3>
+    <a href="https://maps.app.goo.gl/4Qq9kxnBepgZFY极速赛车开奖结果H8" target="_blank" style="color: var(--primary); text-decoration: underline;">View on Google Maps</a>
+
+    <h3>QR Codes</h3>
+    <div class="flex-row gap-4" style="flex-wrap: wrap;">
+      <div>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://madhusudan-booking.example.com" alt="Booking QR" class="qr-code" />
+        <p style="text-align:center; color: var(--text-secondary); user-select:none;">Booking Link</p>
+      </div>
+      <div>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://madhusudan-payment.example.com" alt="Payment QR" class="qr-code" />
+        <p style="text-align:center; color: var(--text-secondary); user-select:none;">Payment Link</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Staff Dashboard -->
+  <section id="staff" class="section section-scroll hidden">
+    <h2>Staff Dashboard</h2>
+    <div id="staff-login-container">
+      <form id="staff-login-form" autocomplete="off" novalidate>
+        
